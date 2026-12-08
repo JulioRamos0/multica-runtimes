@@ -8,6 +8,8 @@ on:
       - '**/Dockerfile'
       - '**/*.sh'
       - '.github/workflows/**'
+  schedule:
+    - cron: '0 6 * * 1'
   workflow_dispatch:
 
 env:
@@ -45,6 +47,7 @@ jobs:
           platforms: linux/amd64,linux/arm64
           push: true
           tags: ${{ env.IMAGE_PREFIX }}/multica:latest
+          no-cache: ${{ github.event_name == 'schedule' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
 
@@ -84,5 +87,6 @@ jobs:
           tags: ${{ env.IMAGE_PREFIX }}/multica-${{ matrix.runtime }}:latest
           build-args: |
             REGISTRY=${{ env.IMAGE_PREFIX }}
+          no-cache: ${{ github.event_name == 'schedule' }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
